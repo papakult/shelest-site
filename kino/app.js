@@ -37,9 +37,9 @@ const cards=[
 cards.push(...[["velvet", "У зеркала", "Портрет взрослой женщины в длинном закрытом бархатном платье у зеркала с театральными лампами."], ["garden", "Скоро мама", "Солнечный портрет будущей мамы в светлом длинном платье в цветущем саду."], ["silk", "Синий шелк", "Крупный портрет женщины в темно-синем шелковом платке у окна."], ["rain", "После дождя", "Семейный кадр в парке, герой в ярком желтом дождевике и резиновых сапогах прыгает через лужу."], ["brand", "Съемка для бренда", "Рекламная предметная фотография товара на черном подиуме в золотом луче. Сохрани форму и этикетку."], ["school", "День знаний", "Открытка к первому сентября с букетом гладиолусов на школьной парте, утренний свет из окна, без текста."], ["autumn", "Хэллоуин", "Уютный октябрьский вечер в лесу с фонариками из тыкв на золотой листве."], ["bellcard", "Последний звонок", "Праздничная открытка со школьным колокольчиком и красным бантом, на заднем плане выпускные шапочки, без текста."], ["flag", "День России", "Тематическая открытка с российским триколором на фоне храма Василия Блаженного в ясное летнее утро."]])
 const categories={'Тренды':cards.map((_,i)=>i),'Видео':[0,1,2,9],'Новый Год':[4,7,1],'Зимние':[1,4,7],'Знаки зодиака':[6],'Девушки':[0,2,3,6,11],'День рождения':[10],'Открытки':[4,7,10],'Свадебные':[11,5],'Инструменты':[],'Будуар':[12],'Мужчины':[8,1],'Портреты':[3,8,2,6],'Семья':[5,1,15],'Скоро мама':[13],'Покрытые':[14],'Дети':[15],'Пара':[1,5,9],'Летняя фотосессия':[2,3],'Для брендов':[16],'Питомцы':[9,7],'День знаний':[17],'Хэллоуин':[18],'Последний звонок':[19],'День России':[20]}
 const labels=['Создать фото','Создать видео','Создать аудио','Инструменты']
-const subs=['Портреты и рисунки','Монтаж на Mac','Музыка и тексты','Обработка и промпты']
+const subs=['Портреты и рисунки','Клипы и монтаж','Вокал и тексты','Обработка и промпты']
 const group=(name,sub='')=>'<div class="group"><h2>'+name+'</h2><small>'+sub+'</small></div>'
-const logo='<button class="logo" data-go="home"><img src="cats.webp" alt=""><b>Кино <span>на двоих</span></b></button>'
+const logo='<button class="logo" data-go="home"><img src="cats.webp" alt=""><b>Для <span>Наташи</span></b></button>'
 const btn=(a,t,c='cta')=>'<button class="'+c+'" data-go="'+a+'">'+t+'</button>'
 const link=(a,i,t,s)=>btn(a,icon(i)+'<div><strong>'+t+'</strong><small>'+s+'</small></div>'+icon('next'),'link')
 let current='home',category='Тренды',mode='photo',historyTab='ai'
@@ -68,15 +68,24 @@ function grid(){
  return '<div class="horiz">'+Object.keys(categories).map((k,i)=>btn('cat'+i,k,'chip '+(!query&&!onlyFav&&category===k?'active':''))).join('')+'</div><div id="results">'+results()+'</div>'
 }
 function home(){
- return '<section class="heroes"><button class="hero first" aria-label="Открыть студию" data-go="create"></button><button class="hero second" data-go="photo"><b>Портрет как в кино</b><span>Создать фото</span></button><button class="hero third" data-go="video"><b>Вечер у моря</b><span>Собрать фильм</span></button></section><div class="actions">'+['photo','video','audio','tools'].map((k,i)=>btn(k,icon(k)+'<div><strong>'+labels[i]+'</strong><small>'+subs[i]+'</small></div>','action')).join('')+'</div>'+search()+'<section id="catalog">'+grid()+'</section>'
+ return '<section class="heroes"><button class="hero first" aria-label="Открыть студию" data-go="create"></button><button class="hero second" data-go="photo"><b>Портрет как в кино</b><span>Создать фото</span></button><button class="hero third" data-go="video"><b>Вечер у моря</b><span>Снять клип</span></button></section><div class="actions">'+['photo','video','audio','tools'].map((k,i)=>btn(k,icon(k)+'<div><strong>'+labels[i]+'</strong><small>'+subs[i]+'</small></div>','action')).join('')+'</div>'+search()+'<section id="catalog">'+grid()+'</section>'
 }
 const drafts={}
 const filmChoices='<div class="choose"><label>Кадр<select id="format"><option>9:16</option><option>16:9</option><option>1:1</option></select></label><label>Длина<select id="seconds"><option value="13">13 сек.</option><option value="7">7 сек.</option><option value="24">24 сек.</option></select></label><label>Переход<select id="cut"><option value="fade">Плавно</option><option value="wipeleft">Шторка</option><option value="fadeblack">Затемнение</option></select></label></div><label><input id="sound" type="checkbox" checked> Лунный вальс</label>'
+let singing=false
+const switcher=(song)=>'<div class="choice">'+btn('concert',song?'С вокалом':'Поющий портрет',singing?'active':'')+btn('regular',song?'Только текст':'Монтаж',singing?'':'active')+'</div>'
+function songPanel(video){
+ const bands=[9,14,20,13,25,11,16,30,19,14,21,27,17,11,15,8]
+ return '<div class="panel stage"><div class="mark"><span aria-hidden="true">'+bands.map(n=>'<i style="height:'+n+'px"></i>').join('')+'</span>Около 15 сек.</div><h2>'+(video?'Поющий портрет':'Своя песня')+'</h2><p>'+(video?'Астра нарисует исполнителя и напишет припев. На Mac запишем вокал и оживим лицо в такт песне.':'Астра напишет четыре строки. ACE-Step споет их по-русски и подберет музыку. В чат придет MP3.')+'</p>'+(video?btn('send.clip',icon('photo')+' Взять свое фото','cta secondary')+'<p>Пришли портрет с описанием песни в чате. Фото останется в Telegram и на Mac.</p>':'')+'<label>'+(video?'Клип с нуля':'Идея песни')+'<textarea id="idea" rows="3" maxlength="850" placeholder="Например, рыжий кот ждет у маяка. Нежный женский голос и тихая гитара."></textarea></label><p>Текст получит OpenAI. Вокал создается на Mac.</p>'+btn('submit',video?'Создать клип':'Спеть песню')+'<div role="status" class="alert" id="warn"></div></div>'
+}
+function draftKey(){return mode+(singing?'-sing':'')}
 function editor(){
  const audio=mode==='audio',video=mode==='video',photo=mode==='photo'
  const desc={photo:'Напиши, что должно быть на изображении.',video:'Опиши сюжет трех кадров для фильма.',audio:'Опиши историю будущей песни и настроение.',chat:'О чем хочешь спросить Астру?'}[mode]
  const options=photo?'<div class="choose"><label>Соотношение сторон<select id="ratio"><option>3:4</option><option>9:16</option><option>1:1</option><option>16:9</option></select></label><label>Стиль<select id="style"><option>Кино</option><option>Реализм</option><option>Иллюстрация</option><option>На выбор Астры</option></select></label></div>':video?filmChoices:''
- return '<div class="content"><section class="tabs">'+Object.keys(modes).map(k=>btn(k,icon(k)+modes[k],mode===k?'active':'')).join('')+'</section><div class="panel"><div class="metrics"><h2>'+(mode==='chat'?'Чат с Астрой':'Создать '+modes[mode].toLowerCase())+'</h2></div><p>Активная модель</p><div class="model">GPT-6.3 Astra'+(video?' + монтаж 1080 на Mac':'')+'</div>'+options+(photo||video?btn(photo?'send.edit':'send.montage',icon('create')+'<b>'+(photo?'Загрузить фото':'Добавить кадры')+'</b>','upload')+'<p>'+(video?'До 10 фото из чата. Монтаж на Mac без отправки в OpenAI.':'До трех фото. Пришли их в чат после выбора режима.')+'</p>':'')+(audio?btn('send.listen','Послушать Лунный вальс','cta secondary')+'<p>Астра напишет текст и предложит аранжировку. Запись вокала не подключена.</p>':'')+(video?'<p>Или опиши сюжет. Астра нарисует три сцены. После монтажа можно поменять формат и музыку без повторной генерации.</p>':'')+'<label>'+(mode==='chat'?'Сообщение':'Промпт')+'<textarea id="idea" maxlength="850" rows="4" placeholder="'+desc+'"></textarea></label><p>Запрос получит OpenAI через наш Mac.</p>'+btn('submit',mode==='chat'?'Отправить':audio?'Написать песню':'Сгенерировать')+'<div role="status" class="alert" id="warn"></div></div></div>'
+ const top='<div class="content"><section class="tabs">'+Object.keys(modes).map(k=>btn(k,icon(k)+modes[k],mode===k?'active':'')).join('')+'</section>'+((audio||video)?switcher(audio):'')
+ if((video||audio)&&singing)return top+songPanel(video)+'</div>'
+ return top+'<div class="panel"><div class="metrics"><h2>'+(mode==='chat'?'Чат с Астрой':'Создать '+modes[mode].toLowerCase())+'</h2></div><p>Активная модель</p><div class="model">GPT-6.3 Astra'+(video?' + монтаж 1080 на Mac':'')+'</div>'+options+(photo||video?btn(photo?'send.edit':'send.montage',icon('create')+'<b>'+(photo?'Загрузить фото':'Добавить кадры')+'</b>','upload')+'<p>'+(video?'До 10 фото из чата. Монтаж на Mac без отправки в OpenAI.':'До трех фото. Пришли их в чат после выбора режима.')+'</p>':'')+(audio?btn('send.listen','Послушать Лунный вальс','cta secondary')+'<p>Астра напишет текст и предложит аранжировку. Для готовой записи переключись на режим с вокалом.</p>':'')+(video?'<p>Или опиши сюжет. Астра нарисует три сцены. После монтажа можно поменять формат и музыку без повторной генерации.</p>':'')+'<label>'+(mode==='chat'?'Сообщение':'Промпт')+'<textarea id="idea" maxlength="850" rows="4" placeholder="'+desc+'"></textarea></label><p>Запрос получит OpenAI через наш Mac.</p>'+btn('submit',mode==='chat'?'Отправить':audio?'Написать текст':'Сгенерировать')+'<div role="status" class="alert" id="warn"></div></div></div>'
 }
 function draw(){
  close()
@@ -90,7 +99,7 @@ function draw(){
   case 'create':html=editor();break
   case 'tools':html=group('До и после съемки')+'<div class="tools">'+[['character','user','AI-инфлюенсер','Придумать своего персонажа'],['prompt','photo','Промпт по фото','Получить описание кадра'],['prepare','tools','Подготовка референса','Упростить фон и выстроить композицию'],['extend','video','Расширение кадра','Дорисовать края фотографии'],['montage','video','Монтаж видео','Собрать фильм из своих снимков'],['similar','stars','Повторить кадр','Взять за основу свет и позу']].map(([a,i,t,s])=>link('send.'+a,i,t,s)).join('')+'</div>';break
   case 'history':html='<div class="content">'+group('История генераций')+btn('send.last','Продолжить последнюю работу')+'<p class="hint">Скачать PNG, изменить фото или заново собрать фильм. Доступно до перезапуска или часа бездействия.</p>'+'<div class="tabs">'+btn('histai','Нейросети',historyTab==='ai'?'active':'')+btn('histastro','Астрология',historyTab==='astro'?'active':'')+'</div>'+panel('Только в твоем чате','Бот помнит последние восемь работ в течение сеанса. Результаты остаются в переписке Telegram.')+btn(historyTab==='ai'?'send.history':'send.astrohistory','Открыть историю в чате')+'</div>';break
-  case 'user':html='<div class="profile"><img src="cats.webp" alt=""><div><h2>Кино на двоих</h2><small>Личный доступ · GPT-6.3 Astra</small></div></div><div class="tools">'+link('history','history','История','Последние работы в чате')+link('bell','bell','Уведомления','Как приходят результаты')+link('send.help','chat','Как устроено','Память и обработка фото')+link('more','more','Все разделы','Основное и дополнительные функции')+'</div>';break
+  case 'user':html='<div class="profile"><img src="cats.webp" alt=""><div><h2>Для Наташи</h2><small>Личный доступ · GPT-6.3 Astra</small></div></div><div class="tools">'+link('history','history','История','Последние работы в чате')+link('bell','bell','Уведомления','Как приходят результаты')+link('send.help','chat','Как устроено','Память и обработка фото')+link('more','more','Все разделы','Основное и дополнительные функции')+'</div>';break
   case 'stars':html='<div class="tools">'+link('send.stars','stars','Гороскоп','Прогноз по знаку на сегодня')+link('send.compat','pair','Совместимость','Укажи два знака')+link('send.starchat','chat','Вопрос звездам','Развлекательный ответ Астры')+'</div>';break
   case 'bell':html=panel('Уведомления','Готовые снимки, сообщения Астры и фильмы приходят в личный чат. Включить или отключить звук можно в настройках чата Telegram.')+btn('send.history','Мои работы');break
   default:html=panel(pages[current],{money:'Пополнять баланс здесь не нужно. Действуют лимиты подключенного аккаунта Астры.',gift:'В личной студии нет бонусных токенов.',pair:'Студия закрыта для новых участников. Приглашения и выплаты отключены.',jobs:'Публичные заказы отключены. Для личного проекта выбери сюжет или напиши свою идею.'}[current])+btn('create','В студию')
@@ -98,7 +107,7 @@ function draw(){
  $('#view').innerHTML=html
  if($('#search'))$('#search').value=query
  if($('#idea'))for(const el of document.querySelectorAll('#view textarea,#view select,#view input')){
-  const v=drafts[mode]?.[el.id]
+  const v=drafts[draftKey()]?.[el.id]
   if(v!==undefined)el[el.type==='checkbox'?'checked':'value']=v
  }
  document.querySelectorAll('button.circle').forEach(b=>b.setAttribute('aria-label',pages[b.dataset.go]||'Все разделы'))
@@ -106,12 +115,13 @@ function draw(){
  window.scrollTo(0,0)
 }
 function send(action,text='',music=true,extra={}){
- if(!live){modal('<h2>Открыть в Telegram</h2><p>Задания принимает только бот. Нажми /start и выбери кнопку открытия студии внизу чата.</p><a class="cta" href="https://t.me/KinoNaDvoih007Bot">Кино на двоих</a>');return}
+ if(!live){modal('<h2>Открыть в Telegram</h2><p>Задания принимает только бот. Нажми /start и выбери кнопку открытия студии внизу чата.</p><a class="cta" href="https://t.me/KinoNaDvoih007Bot">Для Наташи</a>');return}
  const data=JSON.stringify({v:1,action,text,music,...extra})
  if(new TextEncoder().encode(data).length>4096)return modal('<h2>Сократи описание</h2><p>Задание слишком длинное для Telegram.</p>')
  tg.sendData(data)
 }
 function go(k){
+ if(k==='concert'||k==='regular'){singing=k==='concert';draw();return}
  if(k==='likes'||k==='all'){
   onlyFav=k==='likes'&&!onlyFav;query='';category='Тренды';$('#search').value=''
   $('.likes').setAttribute('aria-pressed',String(onlyFav));$('#catalog').innerHTML=grid();return
@@ -149,10 +159,12 @@ function go(k){
  if(k==='submit'){
   const t=$('#idea').value.trim()
   if(!t){$('#warn').textContent='Сначала напиши свою идею.';$('#idea').focus();return}
+  if(singing&&(mode==='audio'||mode==='video'))return send(mode==='video'?'clip':'song',t)
   return send({photo:'picture',video:'film',chat:'chat',audio:'lyrics'}[mode],t+(mode==='photo'?'\nФормат '+$('#ratio').value+'. Стиль: '+$('#style').value+'.':''),$('#sound')?.checked??true,mode==='video'?filmSettings():{})
  }
+ if(k==='create'&&current!=='create'){mode='photo';singing=false}
  if(k==='histai'||k==='histastro'){historyTab=k.slice(4);k='history'}
- if(Object.hasOwn(modes,k)){mode=k;k='create'}
+ if(Object.hasOwn(modes,k)){mode=k;singing=mode==='audio'||mode==='video';k='create'}
  current=k;draw()
 }
 function filmSettings(){return {film:{format:$('#format').value,seconds:Number($('#seconds').value),cut:$('#cut').value}}}
@@ -160,7 +172,7 @@ document.addEventListener('input',e=>{
  const el=e.target
  if(el.id==='search'){query=el.value;$('#catalog').innerHTML=grid()}
  if(current==='create'&&el.closest('#view')&&el.id){
-  drafts[mode]??={};drafts[mode][el.id]=el.type==='checkbox'?el.checked:el.value
+  drafts[draftKey()]??={};drafts[draftKey()][el.id]=el.type==='checkbox'?el.checked:el.value
  }
 })
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);else if(e.target===$('#sheet'))close()})
