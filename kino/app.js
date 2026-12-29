@@ -2,6 +2,11 @@
 const $=s=>document.querySelector(s),tg=window.Telegram?.WebApp
 const live=!!tg&&tg.platform!=='unknown'&&new URLSearchParams(location.search).get('launch')==='chat'
 if(live){tg.ready();tg.expand();if(tg.isVersionAtLeast('6.1'))tg.setHeaderColor('#091c30')}
+if(live&&tg.isVersionAtLeast('8.0')&&tg.requestFullscreen){
+ const adjust=()=>document.documentElement.style.setProperty('--safe',((tg.safeAreaInset?.top||0)+Math.max(tg.isFullscreen?46:0,tg.contentSafeAreaInset?.top||0))+'px')
+ for(const e of ['fullscreenChanged','safeAreaChanged','contentSafeAreaChanged'])tg.onEvent(e,adjust)
+ try{tg.requestFullscreen();adjust()}catch{}
+}
 const iconData={
  home:'M3 10 12 3l9 7v11h-6v-8H9v8H3Z',feed:'M3 3h7v10H3zM14 3h7v6h-7zM3 17h7v4H3zM14 13h7v8h-7z',
  create:'M12 3v18M3 12h18',tools:'M4 20 17 7l-2-2L2 18zM7 2v5M4.5 4.5h5M19 13v7M15.5 16.5h7M19 2l2 2',
@@ -29,7 +34,8 @@ const cards=[
  ['cats','Коты в кино','Короткий фильм из трех иллюстраций. Фотографии не нужны.'],
  ['birthday','День рождения','Именинный портрет при свете свечей.'],
  ['wedding','Свадебный портрет','Черно-белый портрет с тонким кружевом и мягким боковым светом.']]
-const categories={'Тренды':cards.map((_,i)=>i),'Видео':[0,1,2,9],'Новый Год':[4,7,1],'Зимние':[1,4,7],'Знаки зодиака':[6],'Девушки':[0,2,3,6,11],'День рождения':[10],'Открытки':[4,7,10],'Свадебные':[11,5],'Инструменты':[],'Мужчины':[8,1],'Портреты':[3,8,2,6],'Семья':[5,1],'Пара':[1,5,9],'Летняя фотосессия':[2,3],'Питомцы':[9,7]}
+cards.push(...[["velvet", "У зеркала", "Портрет взрослой женщины в длинном закрытом бархатном платье у зеркала с театральными лампами."], ["garden", "Скоро мама", "Солнечный портрет будущей мамы в светлом длинном платье в цветущем саду."], ["silk", "Синий шелк", "Крупный портрет женщины в темно-синем шелковом платке у окна."], ["rain", "После дождя", "Семейный кадр в парке, герой в ярком желтом дождевике и резиновых сапогах прыгает через лужу."], ["brand", "Съемка для бренда", "Рекламная предметная фотография товара на черном подиуме в золотом луче. Сохрани форму и этикетку."], ["school", "День знаний", "Открытка к первому сентября с букетом гладиолусов на школьной парте, утренний свет из окна, без текста."], ["autumn", "Хэллоуин", "Уютный октябрьский вечер в лесу с фонариками из тыкв на золотой листве."], ["bellcard", "Последний звонок", "Праздничная открытка со школьным колокольчиком и красным бантом, на заднем плане выпускные шапочки, без текста."], ["flag", "День России", "Тематическая открытка с российским триколором на фоне храма Василия Блаженного в ясное летнее утро."]])
+const categories={'Тренды':cards.map((_,i)=>i),'Видео':[0,1,2,9],'Новый Год':[4,7,1],'Зимние':[1,4,7],'Знаки зодиака':[6],'Девушки':[0,2,3,6,11],'День рождения':[10],'Открытки':[4,7,10],'Свадебные':[11,5],'Инструменты':[],'Будуар':[12],'Мужчины':[8,1],'Портреты':[3,8,2,6],'Семья':[5,1,15],'Скоро мама':[13],'Покрытые':[14],'Дети':[15],'Пара':[1,5,9],'Летняя фотосессия':[2,3],'Для брендов':[16],'Питомцы':[9,7],'День знаний':[17],'Хэллоуин':[18],'Последний звонок':[19],'День России':[20]}
 const labels=['Создать фото','Создать видео','Создать аудио','Инструменты']
 const subs=['Портреты и рисунки','Монтаж на Mac','Музыка и тексты','Обработка и промпты']
 const group=(name,sub='')=>'<div class="group"><h2>'+name+'</h2><small>'+sub+'</small></div>'
@@ -43,7 +49,7 @@ function modal(body){
  close();$('#sheet').innerHTML=btn('close',icon('close')+'<span hidden>Закрыть</span>','circle')+body
  $('#sheet .circle').setAttribute('aria-label','Закрыть');$('#sheet').showModal()
 }
-const tile=(i,big=false)=>'<button class="tile" data-go="card'+i+'" aria-label="'+cards[i][1]+'"><span class="frame" style="--xy:'+(i%4*100/3)+'% '+(Math.floor(i/4)*50)+'%"></span>'+(big?'':'<i>'+icon([0,1,2,9].includes(i)?'video':'photo')+'</i><b>'+cards[i][1]+'</b>')+'</button>'
+const tile=(i,big=false)=>'<button class="tile" data-go="card'+i+'" aria-label="'+cards[i][1]+'"><span class="frame'+(i>=12?' seasons':'')+'" style="--xy:'+(i<12?i%4*100/3:i%3*50)+'% '+(i<12?Math.floor(i/4)*50:Math.floor((i-12)/3)*50)+'%"></span>'+(big?'':'<i>'+icon([0,1,2,9].includes(i)?'video':'photo')+'</i><b>'+cards[i][1]+'</b>')+'</button>'
 const panel=(title,body)=>'<div class="panel"><h2>'+title+'</h2><p>'+body+'</p></div>'
 function grid(){
  let ids=categories[category]
