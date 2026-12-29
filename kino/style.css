@@ -19,3 +19,12 @@ dialog{background:var(--nav);color:var(--snow);width:min(420px,94%);border:1px s
 .bar .tag{white-space:nowrap} @media(max-width:410px){.bar .tag{display:none}}@media(max-width:360px){.logo{font-size:15px;gap:6px}.logo img{width:29px;height:29px}.tabs button{padding-inline:4px}nav button{font-size:10px}}
 
 .frame.seasons{background-image:url(seasons.webp);background-size:300% 300%} dialog{max-height:calc(94dvh - var(--safe))}
+.find,.find label,.likes,.heart{display:flex;align-items:center;gap:10px}
+.find{margin-bottom:13px}.find label,.likes{margin:0;border-radius:14px;background:var(--nav);border:1px solid var(--border);height:44px;color:var(--muted);padding:0 14px;font-size:14px;min-width:0}
+.find label{flex:1}.find label:focus-within{border-color:var(--honey)}.find input{border:none;background:none;outline:none;width:100%;min-width:0;color:var(--snow);font-size:16px}.find input::placeholder{color:var(--muted)}.find svg,.heart svg{width:19px;height:19px}.likes{color:var(--snow);font-weight:600}.likes b{color:var(--honey)}
+.cover,.preview{position:relative}.cover .tile{width:100%;display:block}.heart{position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:50%;background:#061322a8;justify-content:center;backdrop-filter:blur(8px)}
+[aria-pressed=true] svg{fill:#ff806d;color:#ff806d}.likes[aria-pressed=true]{border-color:#ff806d}
+.preview .heart{left:10px;top:10px}.preview .tile{pointer-events:none;aspect-ratio:1.55}.preview .frame{height:auto;width:102%}dialog small,.hint{display:block;margin:14px 0;line-height:1.4;color:var(--muted)}dialog .cta.secondary{margin-top:9px}
+.choose label,.choose select{min-width:0}.choose label:last-child{flex:1.3}.choose select{padding-inline:7px}.choose{flex-wrap:nowrap}
+@media(max-width:620px){.actions{margin-bottom:12px}.find{gap:7px;margin-bottom:9px}.find label,.likes{padding-inline:10px;gap:6px;font-size:13px}.find input{font-size:16px}.heart{width:36px;height:36px}.choose{gap:6px}.choose label{font-size:13px;min-width:0}.choose select{font-size:13px;padding:10px 3px}.preview .tile{aspect-ratio:1.7}}
+@media(max-width:370px){.likes span{display:none}.choose{flex-wrap:wrap}.choose label{min-width:90px}}
